@@ -23,7 +23,6 @@ const schema = z.object({
   description_es: z.string().min(1, 'Requerido'),
   description_en: z.string().min(1, 'Required'),
   price: z.coerce.number().positive('Debe ser mayor a 0'),
-  duration_days: z.coerce.number().int().positive('Debe ser mayor a 0'),
   is_active: z.boolean(),
   sort_order: z.coerce.number().int().min(0),
 })
@@ -50,7 +49,6 @@ export function PackageFormDialog({ package: pkg, onClose }: Props) {
           description_es: pkg.description_es,
           description_en: pkg.description_en,
           price: pkg.price,
-          duration_days: pkg.duration_days,
           is_active: pkg.is_active,
           sort_order: pkg.sort_order,
         }
@@ -113,23 +111,14 @@ export function PackageFormDialog({ package: pkg, onClose }: Props) {
               {errors.price && <p className="text-xs text-red-500">{errors.price.message}</p>}
             </div>
             <div className="space-y-1.5">
-              <Label>Duración (días)</Label>
-              <Input type="number" min="1" {...register('duration_days')} />
-              {errors.duration_days && <p className="text-xs text-red-500">{errors.duration_days.message}</p>}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-1.5">
               <Label>Orden</Label>
               <Input type="number" min="0" {...register('sort_order')} />
             </div>
-            <div className="flex items-end pb-1">
-              <div className="flex items-center gap-2">
-                <input id="pkg_active" type="checkbox" className="h-4 w-4 rounded" {...register('is_active')} />
-                <Label htmlFor="pkg_active" className="cursor-pointer">Visible al público</Label>
-              </div>
-            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <input id="pkg_active" type="checkbox" className="h-4 w-4 rounded" {...register('is_active')} />
+            <Label htmlFor="pkg_active" className="cursor-pointer">Visible al público</Label>
           </div>
 
           <DialogFooter>

@@ -8,6 +8,7 @@ import { Loader2, CheckCircle, Mail, ChevronDown } from 'lucide-react'
 import { buildBreadcrumbs } from '../shared/hooks/useSEO'
 import Navbar from '../shared/components/Navbar'
 import Footer from '../shared/components/Footer'
+import { usePricingTiers } from '../shared/hooks/usePricingTiers'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
@@ -50,7 +51,11 @@ const i18n = {
     phone: { label: 'Teléfono', placeholder: '+506 8888 8888' },
     country: { label: 'País', placeholder: 'Selecciona tu país' },
     language: { label: 'Idioma preferido', es: 'Español', en: 'Inglés' },
-    participants: { label: 'Participantes' },
+    participants: {
+      label: 'Participantes',
+      hint: 'Hasta 10 personas por reserva. ¿Son más? Hacé otra reserva o escribinos por WhatsApp y lo coordinamos.',
+      max: 'Máximo 10 personas por reserva. Si son más, hacé una reserva adicional o contáctanos.',
+    },
     medical: {
       label: 'Condición médica que quieras contarnos',
       placeholder: 'Ninguna / Asma / Problemas de espalda / etc.',
@@ -63,6 +68,15 @@ const i18n = {
       total: 'Total',
       loading: 'Calculando...',
       noTier: 'No hay tarifa configurada para este número de participantes. Contáctanos directamente.',
+    },
+    pricingTable: {
+      title: 'Precio por persona según el grupo',
+      subtitle: 'Mientras más personas, menos paga cada una.',
+      group: 'Personas',
+      perPerson: 'Precio por persona',
+      none: 'Escribinos para conocer las tarifas de grupo de este servicio.',
+      personOne: 'persona',
+      personMany: 'personas',
     },
     policy: { label: 'He leído y acepto la', link: 'política de cancelación' },
     submit: 'Confirmar Reserva',
@@ -103,7 +117,11 @@ const i18n = {
     phone: { label: 'Phone', placeholder: '+1 555 123 4567' },
     country: { label: 'Country', placeholder: 'Select your country' },
     language: { label: 'Preferred language', es: 'Spanish', en: 'English' },
-    participants: { label: 'Participants' },
+    participants: {
+      label: 'Participants',
+      hint: "Up to 10 people per booking. Bigger group? Make another booking or message us on WhatsApp and we'll arrange it.",
+      max: 'Maximum 10 people per booking. For a larger group, make another booking or contact us.',
+    },
     medical: {
       label: 'Any medical condition you want us to know about',
       placeholder: 'None / Asthma / Back problems / etc.',
@@ -116,6 +134,15 @@ const i18n = {
       total: 'Total',
       loading: 'Calculating...',
       noTier: 'No pricing available for this number of participants. Please contact us directly.',
+    },
+    pricingTable: {
+      title: 'Price per person by group size',
+      subtitle: 'The more people, the less each person pays.',
+      group: 'People',
+      perPerson: 'Price per person',
+      none: 'Message us for group rates for this service.',
+      personOne: 'person',
+      personMany: 'people',
     },
     policy: { label: "I've read and accept the", link: 'cancellation policy' },
     submit: 'Confirm Booking',
@@ -194,7 +221,7 @@ export default function BookingFormPage({ lang }: { lang: Lang }) {
     phone: z.string().optional(),
     country: z.string().optional(),
     language: z.enum(['es', 'en']).optional(),
-    participants: z.number().int().min(1).max(10).default(1),
+    participants: z.number().int().min(1).max(10, t.participants.max).default(1),
     medical_notes: z.string().min(1, t.errors.required),
     notes: z.string().optional(),
     accept_policy: z.literal(true, { errorMap: () => ({ message: t.errors.policy }) }),
@@ -223,12 +250,23 @@ export default function BookingFormPage({ lang }: { lang: Lang }) {
   const { register, handleSubmit, formState: { errors, isSubmitting } } = form
 
   const { data: instructors } = usePublicInstructors()
+  const { data: pricingTiers, isLoading: tiersLoading } = usePricingTiers()
 
   const [submitted, setSubmitted] = useState(false)
   const [serverError, setServerError] = useState('')
 
   const watchedService = form.watch('service_type')
   const watchedParticipants = form.watch('participants')
+
+  const displayService = watchedService || 'surf_lesson'
+  const tiersForService = (pricingTiers ?? []).filter((tier) => tier.service_type === displayService)
+
+  const OPEN_TIER_MIN = 20
+  function tierRangeLabel(min: number, max: number): string {
+    if (max >= OPEN_TIER_MIN) return `${min}+ ${t.pricingTable.personMany}`
+    const unit = max === 1 ? t.pricingTable.personOne : t.pricingTable.personMany
+    return min === max ? `${min} ${unit}` : `${min}–${max} ${t.pricingTable.personMany}`
+  }
 
   const [priceEstimate, setPriceEstimate] = useState<{ price_per_person: number; total_price: number } | null>(null)
   const [priceLoading, setPriceLoading] = useState(false)
@@ -345,6 +383,46 @@ export default function BookingFormPage({ lang }: { lang: Lang }) {
         <div className="mx-auto max-w-2xl">
           <h1 className="font-display text-3xl font-bold text-slate-900 sm:text-4xl">{t.title}</h1>
           <p className="mt-2 text-slate-600">{t.subtitle}</p>
+
+          {/* Group pricing table — shows that more people = cheaper per person */}
+          <div className="mt-8 rounded-xl border border-ocean-200 bg-ocean-50/60 p-5">
+            <h2 className="font-display text-lg font-semibold text-slate-900">{t.pricingTable.title}</h2>
+            <p className="mt-1 text-sm text-slate-600">{t.pricingTable.subtitle}</p>
+            {tiersLoading ? (
+              <p className="mt-3 text-sm text-slate-500">{t.price.loading}</p>
+            ) : tiersForService.length > 0 ? (
+              <table className="mt-4 w-full text-sm">
+                <thead>
+                  <tr className="text-left text-slate-500">
+                    <th className="pb-2 font-medium">{t.pricingTable.group}</th>
+                    <th className="pb-2 text-right font-medium">{t.pricingTable.perPerson}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tiersForService.map((tier) => {
+                    const isCurrent =
+                      watchedParticipants >= tier.min_participants &&
+                      watchedParticipants <= tier.max_participants
+                    return (
+                      <tr
+                        key={tier.id}
+                        className={`border-t border-ocean-200/60 ${isCurrent ? 'bg-ocean-100/70' : ''}`}
+                      >
+                        <td className="rounded-l-md py-2 pl-2 text-slate-700">
+                          {tierRangeLabel(tier.min_participants, tier.max_participants)}
+                        </td>
+                        <td className="rounded-r-md py-2 pr-2 text-right font-semibold text-ocean-700">
+                          ${Number(tier.price_per_person).toFixed(0)}
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            ) : (
+              <p className="mt-3 text-sm text-amber-700">{t.pricingTable.none}</p>
+            )}
+          </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="mt-10 space-y-6">
 
@@ -465,6 +543,7 @@ export default function BookingFormPage({ lang }: { lang: Lang }) {
               <div className="space-y-2">
                 <Label>{t.participants.label}</Label>
                 <Input type="number" min={1} max={10} {...register('participants', { valueAsNumber: true })} />
+                <p className="text-xs text-slate-500">{t.participants.hint}</p>
                 {errors.participants && <p className="text-sm text-red-500">{errors.participants.message}</p>}
               </div>
             </div>

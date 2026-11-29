@@ -15,7 +15,6 @@ export interface SurfPackage {
   title_es: string
   title_en: string
   description_es: string
-  duration_days?: number
 }
 
 function mapPackage(row: Record<string, unknown>): SurfPackage {
@@ -33,7 +32,6 @@ export interface PackagePayload {
   description_es: string
   description_en: string
   price: number
-  duration_days?: number
   currency?: string
   is_active?: boolean
   sort_order?: number

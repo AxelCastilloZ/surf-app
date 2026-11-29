@@ -30,7 +30,6 @@ export function PackagesTable({ packages }: Props) {
             <TableRow>
               <TableHead>Título</TableHead>
               <TableHead>Precio</TableHead>
-              <TableHead>Duración</TableHead>
               <TableHead>Estado</TableHead>
               <TableHead className="text-right">Acciones</TableHead>
             </TableRow>
@@ -38,7 +37,7 @@ export function PackagesTable({ packages }: Props) {
           <TableBody>
             {packages.length === 0 && (
               <TableRow>
-                <TableCell colSpan={5} className="py-10 text-center text-sm text-slate-400">
+                <TableCell colSpan={4} className="py-10 text-center text-sm text-slate-400">
                   No hay paquetes creados todavía.
                 </TableCell>
               </TableRow>
@@ -47,7 +46,6 @@ export function PackagesTable({ packages }: Props) {
               <TableRow key={pkg.id}>
                 <TableCell className="font-medium text-slate-800">{pkg.title_es}</TableCell>
                 <TableCell className="text-slate-600">${pkg.price.toFixed(2)}</TableCell>
-                <TableCell className="text-slate-600">{pkg.duration_days} día{pkg.duration_days !== 1 ? 's' : ''}</TableCell>
                 <TableCell>
                   <Badge variant={pkg.is_active ? 'default' : 'secondary'}>
                     {pkg.is_active ? 'Activo' : 'Oculto'}
