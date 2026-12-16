@@ -5,12 +5,12 @@ import type { Route } from './+types/gallery'
 
 const SEO = {
   es: {
-    title: 'Galería',
-    description: 'Galería de fotos y videos de clases de surf, trips y video análisis en Nosara, Guanacaste, Costa Rica.',
+    title: 'Galería de Surf en Nosara',
+    description: 'Fotos y videos reales de clases de surf, surf trips y video análisis en Playa Guiones, Nosara, Costa Rica. Mirá la experiencia antes de reservar.',
   },
   en: {
-    title: 'Gallery',
-    description: 'Gallery of photos and videos from surf lessons, trips and video analysis in Nosara, Guanacaste, Costa Rica.',
+    title: 'Surf Photos & Videos in Nosara',
+    description: 'Real photos and videos from surf lessons, surf trips and video analysis at Playa Guiones, Nosara, Costa Rica. See the experience before you book.',
   },
 }
 

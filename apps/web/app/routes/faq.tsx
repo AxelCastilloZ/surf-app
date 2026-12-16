@@ -5,12 +5,12 @@ import type { Route } from './+types/faq'
 
 const SEO = {
   es: {
-    title: 'Preguntas Frecuentes',
-    description: 'Preguntas frecuentes sobre clases de surf, reservas, políticas y más en Surfers Lab CR, Nosara, Costa Rica.',
+    title: 'Preguntas Frecuentes — Surf en Nosara',
+    description: '¿Necesito experiencia? ¿Qué llevo? ¿Cómo reservo? Resolvemos las dudas más comunes sobre clases de surf en Playa Guiones, Nosara, Costa Rica.',
   },
   en: {
-    title: 'Frequently Asked Questions',
-    description: 'Frequently asked questions about surf lessons, bookings, policies and more at Surfers Lab CR, Nosara, Costa Rica.',
+    title: 'Surf Lesson FAQ — Nosara, Costa Rica',
+    description: 'Do I need experience? What should I bring? How do I book? Answers to the most common questions about surf lessons at Playa Guiones, Nosara, Costa Rica.',
   },
 }
 

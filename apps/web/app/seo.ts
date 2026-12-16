@@ -144,7 +144,7 @@ export function buildLocalBusinessSchema(
     image: `${SITE_URL}/assets/icons/logo4k.png`,
     priceRange: '$$',
     keywords:
-      'surf lessons Nosara, surf school Guiones, Costa Rica surf, Playa Guiones surf, learn to surf Nosara, escuela de surf Nosara, clases de surf Guanacaste',
+      'surf lessons Nosara, Nosara surf, Nosara surf lessons, best surf lessons Nosara, surf coaching Nosara, private surf lessons Nosara, surf school Nosara, learn to surf Nosara, beginner surf lessons Nosara, surf camp Nosara, surf Playa Guiones, Costa Rica surf, clases de surf Nosara, escuela de surf Nosara, clases de surf Playa Guiones, things to do in Nosara, activities in Nosara, qué hacer en Nosara',
     sameAs: [
       'https://www.instagram.com/surferslab',
       'https://www.facebook.com/SurfersLab',

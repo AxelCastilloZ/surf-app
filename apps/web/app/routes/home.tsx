@@ -10,12 +10,12 @@ const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string
 
 const SEO = {
   es: {
-    title: 'Escuela de Surf en Playa Guiones, Nosara',
-    description: 'Clases de surf en Playa Guiones, Nosara, Costa Rica. Instructores certificados ISA, video análisis y surf trips por Guanacaste. Reserva tu lección hoy.',
+    title: 'Clases de Surf en Nosara, Costa Rica',
+    description: 'Aprende a surfear en Playa Guiones, Nosara con instructores certificados ISA. Clases privadas y grupales, coaching, video análisis y surf trips, todos los niveles. ¡Reservá hoy!',
   },
   en: {
-    title: 'Surf School in Playa Guiones, Nosara',
-    description: 'Surf lessons at Playa Guiones, Nosara, Costa Rica. ISA certified instructors, video analysis and surf trips across Guanacaste. Book your lesson today.',
+    title: 'Surf Lessons in Nosara, Costa Rica',
+    description: 'Learn to surf at Playa Guiones, Nosara with ISA-certified local coaches. Private & group surf lessons, video analysis & surf trips for all levels. Book today!',
   },
 }
 

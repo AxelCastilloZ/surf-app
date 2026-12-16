@@ -5,12 +5,12 @@ import type { Route } from './+types/booking'
 
 const SEO = {
   es: {
-    title: 'Reservar',
-    description: 'Reserva tu clase de surf en Nosara, Guanacaste, Costa Rica.',
+    title: 'Reserva tu Clase de Surf en Nosara',
+    description: 'Reserva online tu clase de surf en Playa Guiones, Nosara. Instructores certificados ISA, grupos pequeños y todos los niveles. Confirma tu lección en minutos.',
   },
   en: {
-    title: 'Book Now',
-    description: 'Book your surf lesson in Nosara, Guanacaste, Costa Rica.',
+    title: 'Book a Surf Lesson in Nosara',
+    description: 'Book your surf lesson at Playa Guiones, Nosara online. ISA-certified instructors, small groups, all levels. Reserve your spot in just a few minutes.',
   },
 }
 

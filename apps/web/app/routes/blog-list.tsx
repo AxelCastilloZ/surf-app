@@ -5,12 +5,12 @@ import type { Route } from './+types/blog-list'
 
 const SEO = {
   es: {
-    title: 'Blog — Surf en Nosara, Costa Rica',
-    description: 'Artículos sobre surf en Nosara, Playa Guiones y Costa Rica. Guías para principiantes, mejores épocas para surfear, tips y más.',
+    title: 'Blog — Surf y Qué Hacer en Nosara, Costa Rica',
+    description: 'Guía de Nosara: surf en Playa Guiones, qué hacer y actividades, mejores épocas para surfear, tips para principiantes y consejos de viaje a Costa Rica.',
   },
   en: {
-    title: 'Blog — Surfing in Nosara, Costa Rica',
-    description: 'Articles about surfing in Nosara, Playa Guiones and Costa Rica. Beginner guides, best times to surf, tips and more.',
+    title: 'Blog — Surfing & Things to Do in Nosara, Costa Rica',
+    description: 'Your Nosara guide: surfing at Playa Guiones, things to do and activities, best times to surf, beginner tips and Costa Rica travel advice.',
   },
 }
 
