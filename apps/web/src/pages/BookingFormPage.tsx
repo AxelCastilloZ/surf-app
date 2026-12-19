@@ -8,6 +8,8 @@ import { Loader2, CheckCircle, Mail, ChevronDown } from 'lucide-react'
 import { buildBreadcrumbs } from '../shared/hooks/useSEO'
 import Navbar from '../shared/components/Navbar'
 import Footer from '../shared/components/Footer'
+import TrustBadge from '../shared/components/TrustBadge'
+import ReviewsList from '../shared/components/ReviewsList'
 import { usePricingTiers } from '../shared/hooks/usePricingTiers'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -384,6 +386,11 @@ export default function BookingFormPage({ lang }: { lang: Lang }) {
           <h1 className="font-display text-3xl font-bold text-slate-900 sm:text-4xl">{t.title}</h1>
           <p className="mt-2 text-slate-600">{t.subtitle}</p>
 
+          {/* Social proof: compact Google rating badge (display only, no schema) */}
+          <div className="mt-4">
+            <TrustBadge lang={lang} />
+          </div>
+
           {/* Group pricing table — shows that more people = cheaper per person */}
           <div className="mt-8 rounded-xl border border-ocean-200 bg-ocean-50/60 p-5">
             <h2 className="font-display text-lg font-semibold text-slate-900">{t.pricingTable.title}</h2>
@@ -618,6 +625,14 @@ export default function BookingFormPage({ lang }: { lang: Lang }) {
               {isSubmitting ? t.submitting : t.submit}
             </button>
           </form>
+
+          {/* Real Google reviews as social proof near the booking action */}
+          <div className="mt-16">
+            <ReviewsList
+              lang={lang}
+              title={lang === 'es' ? 'Lo que dicen nuestros surfers' : 'What our surfers say'}
+            />
+          </div>
         </div>
       </main>
 

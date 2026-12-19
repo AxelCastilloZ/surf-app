@@ -3,17 +3,17 @@ import { Link } from 'react-router'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
 import { useInView } from 'react-intersection-observer'
-import { Mail, MessageCircle, Waves, Video, MapPin, Star, ArrowRight, ChevronLeft, ChevronRight, CalendarCheck, Users, Check, ExternalLink } from 'lucide-react'
+import { Mail, MessageCircle, Waves, Video, MapPin, ArrowRight, ChevronLeft, ChevronRight, CalendarCheck, Users, Check, ExternalLink } from 'lucide-react'
 import { buildLocalBusinessSchema } from '../shared/hooks/useSEO'
 import { useGallery } from '../shared/hooks/useGallery'
 import { usePackages } from '../shared/hooks/usePackages'
 import { useReviews } from '../shared/hooks/useReviews'
 import { usePublicInstructors } from '../shared/hooks/useInstructors'
 import { useSiteSetting } from '../shared/hooks/useSiteSettings'
-import type { GoogleReview } from '../shared/api/reviews'
 import { formatPrice } from '@surf-app/utils'
 import Navbar from '../shared/components/Navbar'
 import Footer from '../shared/components/Footer'
+import ReviewCard from '../shared/components/ReviewCard'
 
 const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJ-VT2s-VVno8R-5RMA8j1qdI'
 
@@ -845,76 +845,6 @@ function TestimonialsSection({ title, leaveReviewText }: { title: string; leaveR
   )
 }
 
-// ─── Review Card ─────────────────────────────────────────────────────────────
-
-function ReviewCard({ review }: { review: GoogleReview }) {
-  const initial = review.author_name.charAt(0).toUpperCase()
-  const truncated =
-    review.text.length > 150 ? review.text.slice(0, 150).trimEnd() + '…' : review.text
-
-  return (
-    <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      {/* Header: avatar + nombre */}
-      <div className="flex items-center gap-3">
-        {review.profile_photo_url ? (
-          <img
-            src={review.profile_photo_url}
-            alt={review.author_name}
-            width={40}
-            height={40}
-            loading="lazy"
-            decoding="async"
-            className="h-10 w-10 rounded-full object-cover"
-            referrerPolicy="no-referrer"
-          />
-        ) : (
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ocean-600 text-sm font-semibold text-white">
-            {initial}
-          </div>
-        )}
-        <div>
-          <p className="font-semibold leading-tight text-slate-900">{review.author_name}</p>
-          <p className="text-xs text-slate-400">{review.relative_time_description}</p>
-        </div>
-      </div>
-
-      {/* Estrellas */}
-      <div className="mt-4 flex gap-0.5">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <Star
-            key={star}
-            size={14}
-            className={
-              star <= review.rating
-                ? 'fill-sand-400 text-sand-400'
-                : 'fill-slate-200 text-slate-200'
-            }
-          />
-        ))}
-      </div>
-
-      {/* Texto */}
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">"{truncated}"</p>
-
-      {/* Badge Google */}
-      <div className="mt-4 flex items-center gap-1.5">
-        {/* Ícono G simplificado */}
-        <svg
-          viewBox="0 0 24 24"
-          className="h-4 w-4 shrink-0 text-coral-500"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-        </svg>
-        <span className="text-xs font-medium text-slate-400">Google Reviews</span>
-      </div>
-    </div>
-  )
-}
 
 // ─── Gallery Preview Item ─────────────────────────────────────────────────────
 

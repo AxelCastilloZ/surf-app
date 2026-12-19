@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router'
+import TrustBadge from './TrustBadge'
 
 export default function Footer() {
   const { pathname } = useLocation()
@@ -21,6 +22,10 @@ export default function Footer() {
           © {year} {import.meta.env.VITE_BRAND_NAME}.{' '}
           {lang === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'}
         </p>
+
+        {/* Google rating social proof (display only, no structured data) */}
+        <TrustBadge lang={lang} variant="dark" />
+
         <div className="flex gap-4">
           <Link to={faqHref} className="transition-colors hover:text-white">
             {faqLabel}

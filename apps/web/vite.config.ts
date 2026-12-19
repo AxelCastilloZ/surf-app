@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { resolve } from 'path'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [reactRouter(), tailwindcss()],
   resolve: {
     alias: {
@@ -11,7 +11,11 @@ export default defineConfig({
     },
   },
   ssr: {
-    noExternal: true,
+    // Bundle all deps into the SSR build for production (Vercel), exactly as before.
+    // In dev, leave Vite's default externalization so the SSR dev server works
+    // (noExternal:true breaks dev: CJS deps like React's jsx-dev-runtime throw
+    // "module is not defined"). This keeps local and production both correct.
+    noExternal: command === 'build' ? true : undefined,
   },
   build: {
     rollupOptions: {
@@ -32,4 +36,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))
